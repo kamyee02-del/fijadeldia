@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué tipo de apostador eres? · La Fija del Día</title>
+<meta name="description" content="Test de 1 minuto: ¿eres El Calculador, El de la Corazonada o El Primo del Parley? +18">
+<meta property="og:title" content="¿Qué tipo de apostador eres? 🦉">
+<meta property="og:description" content="7 preguntas, 1 minuto. ¿Calculador, Corazonada o Primo del Parley? +18">
+<style>
+:root{--f1:#09201a;--f2:#103a28;--panel:#18462f;--oro:#f2b632;--verde:#2ecc71;--rojo:#e0453a;--blanco:#f5f5f0;--gris:#aabeb2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+background:linear-gradient(180deg,var(--f1),var(--f2));color:var(--blanco);min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:28px 16px 40px;line-height:1.5}
+h1{font-size:30px;margin:8px 0 4px;text-align:center}h1 span{color:var(--oro)}
+.sub{text-align:center;color:var(--gris);margin:0 0 22px}
+.barra{height:8px;background:#ffffff1a;border-radius:8px;overflow:hidden;margin:10px 0 18px}.barra i{display:block;height:100%;background:var(--oro);width:0}
+.preg{font-size:22px;font-weight:800;margin:6px 0 14px}
+button.op{display:block;width:100%;text-align:left;font:inherit;font-size:18px;color:var(--blanco);background:var(--panel);
+border:2px solid #ffffff22;border-radius:16px;padding:14px 16px;margin:10px 0;cursor:pointer}button.op:active{border-color:var(--oro)}
+.res{background:var(--panel);border-radius:22px;padding:22px 18px;text-align:center}
+.res h2{font-size:30px;color:var(--oro);margin:6px 0}.res p{margin:10px 0}.consejo{background:#00000033;border-radius:14px;padding:12px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:15px;margin:12px 0;border:0;width:100%;font:inherit;font-size:18px;cursor:pointer}
+.pri{background:var(--oro);color:#1e1604}.sec{background:transparent;border:2px solid var(--gris);color:var(--blanco)}
+footer{color:var(--gris);font-size:13px;text-align:center;margin-top:30px}
+</style></head><body><main>
+<h1>¿Qué tipo de <span>apostador</span> eres? 🦉</h1>
+<p class="sub">7 preguntas · 1 minuto · +18</p>
+<div id="app"></div>
+<footer>La Fija del Día · Si no llega al 73%, no se juega · Solo mayores de 18 · ¿Apostar dejó de ser diversión? 1-800-GAMBLER (EE. UU.)</footer>
+</main>
+<script>
+const P=[{"p": "¿Cuántos partidos lleva tu parley típico?", "o": ["1 o 2", "De 3 a 5", "6 o más… ¡más paga!"]}, {"p": "¿Apuestas por tu equipo aunque juegue mal?", "o": ["Nunca", "A veces", "Siempre, es mi equipo"]}, {"p": "Perdiste una apuesta. ¿Qué haces?", "o": ["Nada, sigo con mi plan", "Espero al otro día", "Apuesto más para recuperar"]}, {"p": "¿Cómo eliges un pick?", "o": ["Comparo probabilidad y cuota", "Veo estadísticas por encima", "Por corazonada"]}, {"p": "¿Cuánto apuestas cada vez?", "o": ["Siempre lo mismo y poco", "Depende del día", "Lo que traiga en la bolsa"]}, {"p": "¿Anotas tus apuestas?", "o": ["Todas", "Algunas", "¿Anotar qué?"]}, {"p": "Tu primo te dice «es fijo, primo». ¿Qué haces?", "o": ["Le pido los números", "Lo pienso", "Le pongo el doble"]}], R=[{"max": 4, "t": "EL CALCULADOR 🦉", "d": "Piensas como el búho: números primero, emoción después. Eres de los pocos.", "c": "Sigue igual: monto fijo, parleys cortos y anota todo. Compara tus picks con los nuestros."}, {"max": 9, "t": "EL DE LA CORAZONADA ❤️‍🔥", "d": "Tienes buen ojo, pero a veces decides con el corazón (o con la camiseta).", "c": "Antes de apostar, haz la cuenta: 1 ÷ cuota. Si la probabilidad no te convence, no se juega."}, {"max": 14, "t": "EL PRIMO DEL PARLEY 😂", "d": "Parleys de 10, «es fijo» y recuperar lo perdido el mismo día… Eres el primo de alguien.", "c": "Un parley de 10 al 70% pega 3 de cada 100 veces. Empieza por la guía gratis (5 minutos)."}], TG="https://t.me/+Ur3_Shf0p0c2NjBh", GUIA="https://kamyee02-del.github.io/fijadeldia/guia.html", URL="https://kamyee02-del.github.io/fijadeldia/test.html";
+let i=0, pts=0; const app=document.getElementById('app');
+function pintar(){
+  if(i<P.length){
+    const q=P[i];
+    app.innerHTML='<div class="barra"><i style="width:'+(i/P.length*100)+'%"></i></div><div class="preg">'+(i+1)+'. '+q.p+'</div>'+
+      q.o.map((t,k)=>'<button class="op" data-k="'+k+'">'+t+'</button>').join('');
+    app.querySelectorAll('button.op').forEach(b=>b.onclick=()=>{pts+=+b.dataset.k;i++;pintar();});
+  } else {
+    const r=R.find(x=>pts<=x.max)||R[R.length-1];
+    const txt='Me salió «'+r.t.replace(/ [^ ]+$/,'')+'» en el test del búho 😂 ¿Y a ti? '+URL;
+    app.innerHTML='<div class="res"><div>Tu resultado ('+pts+'/'+(P.length*2)+')</div><h2>'+r.t+'</h2><p>'+r.d+'</p>'+
+      '<p class="consejo"><b>Consejo del búho:</b> '+r.c+'</p></div>'+
+      '<button class="btn sec" id="comp">📤 Compartir mi resultado</button>'+
+      '<a class="btn pri" href="'+TG+'">📲 Los picks del día, gratis en Telegram</a>'+
+      '<a class="btn sec" href="'+GUIA+'">📘 Guía gratis: el parley de tu primo</a>'+
+      '<button class="btn sec" id="otra">↺ Hacer el test otra vez</button>';
+    document.getElementById('comp').onclick=async()=>{
+      try{ if(navigator.share) { await navigator.share({text:txt}); return; } }catch(e){}
+      try{ await navigator.clipboard.writeText(txt); alert('¡Copiado! Pégalo donde quieras 😉'); }catch(e){ prompt('Copia tu resultado:', txt); }
+    };
+    document.getElementById('otra').onclick=()=>{i=0;pts=0;pintar();};
+  }
+}
+pintar();
+</script></body></html>
